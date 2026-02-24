@@ -1,0 +1,101 @@
+{
+  "timestamp": "2026-02-24T19:25:42+08:00",
+  "projectName": "dual-ai-chat",
+  "projectType": "single-module",
+  "scanStats": {
+    "totalFiles": 47,
+    "scannedFiles": 47,
+    "coveragePercent": 100,
+    "ignoredPatterns": ["node_modules/**", ".git/**", "*.local", "dist/**", ".vscode/**"],
+    "ignoredReason": "gitignore 规则"
+  },
+  "modules": [
+    {
+      "name": "root",
+      "path": ".",
+      "type": "react-vite-app",
+      "entryPoint": "index.tsx",
+      "mainComponent": "App.tsx",
+      "configFiles": ["package.json", "vite.config.ts", "tsconfig.json", "index.html"],
+      "testFiles": ["test/setup.ts", "components/settings/ApiSettings.test.tsx", "hooks/useSettings.test.ts"],
+      "coverage": 100,
+      "interfaces": ["ChatPanel", "Notepad", "Header", "SettingsModal"],
+      "dataModels": ["types.ts"],
+      "hasTests": true
+    },
+    {
+      "name": "components",
+      "path": "components/",
+      "type": "react-components",
+      "parent": "root",
+      "entryPoint": "App.tsx",
+      "subModules": ["settings/"],
+      "coverage": 100,
+      "hasTests": true
+    },
+    {
+      "name": "hooks",
+      "path": "hooks/",
+      "type": "react-hooks",
+      "parent": "root",
+      "entryPoint": "useAppController.ts",
+      "coverage": 100,
+      "hasTests": true
+    },
+    {
+      "name": "utils",
+      "path": "utils/",
+      "type": "utility-functions",
+      "parent": "root",
+      "coverage": 100,
+      "hasTests": false
+    }
+  ],
+  "directories": {
+    "components": ["components/", "components/settings/"],
+    "hooks": ["hooks/"],
+    "utils": ["utils/"],
+    "tests": ["test/"]
+  },
+  "keyFiles": {
+    "root": {
+      "CLAUDE.md": "根目录文档",
+      "package.json": "依赖配置",
+      "vite.config.ts": "Vite 构建配置",
+      "tsconfig.json": "TypeScript 配置",
+      "index.html": "HTML 入口",
+      "index.tsx": "React 入口",
+      "App.tsx": "主应用组件",
+      "types.ts": "类型定义",
+      "constants.ts": "常量定义"
+    },
+    "components": {
+      "CLAUDE.md": "组件模块文档",
+      "App.tsx": "主应用组件",
+      "ChatPanel.tsx": "聊天面板",
+      "Notepad.tsx": "记事本组件",
+      "ChatInput.tsx": "输入框组件",
+      "Header.tsx": "头部组件",
+      "ModelSelector.tsx": "模型选择器",
+      "SettingsModal.tsx": "设置模态框"
+    },
+    "hooks": {
+      "CLAUDE.md": "Hooks 模块文档",
+      "useAppController.ts": "主控制器 Hook",
+      "useChatLogic.ts": "聊天逻辑 Hook",
+      "useNotepadLogic.ts": "记事本逻辑 Hook",
+      "useSettings.ts": "设置管理 Hook",
+      "useAppUI.ts": "UI 状态 Hook"
+    },
+    "utils": {
+      "CLAUDE.md": "工具模块文档",
+      "appUtils.ts": "应用工具",
+      "markdownUtils.ts": "Markdown 工具",
+      "aiResponseParser.ts": "AI 响应解析",
+      "promptBuilder.ts": "提示词构建"
+    }
+  },
+  "truncated": false,
+  "gaps": [],
+  "nextSteps": []
+}
